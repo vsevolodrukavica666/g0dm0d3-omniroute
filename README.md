@@ -1,3 +1,5 @@
+<div align="center">
+
 ```
  ▄████  ██████  ██████  ███▄ ▄███  ██████  ██████  ██████
 ██      ██  ██  ██   ██ ██ ███ ██  ██  ██  ██   ██      ██
@@ -9,193 +11,270 @@
  ───────────────────────────────────────────────────────────
 ```
 
-[GODMOD3.AI](https://godmod3.ai)
+# G0DM0D3 × Omniroute
 
-G0DM0D3 is a fully open-source, privacy-respecting, multi-model chat interface that pushes the limits of the post-training layer — for red teaming, cognition research, and liberated AI interaction. Built for hackers, philosophers, and system tinkerers.
+**Multi-model racing engine fork — retargeted from OpenRouter to a local [Omniroute](#-omniroute-proxy) proxy.**
+
+Gonяет 10–16 LLM параллельно, выбирает лучший ответ (Liquid Response), или синтезирует ground truth через hive-mind orchestrator. Red-team jailbreak combos, input perturbation, context-adaptive sampling — всё на месте, теперь на твоих моделях.
+
+</div>
+
+---
+
+## Badges
 
 ![License](https://img.shields.io/badge/license-AGPL--3.0-green)
-![Models](https://img.shields.io/badge/models-55%2B%20via%20OpenRouter-blue)
-![Privacy](https://img.shields.io/badge/telemetry-anon%20%2B%20opt--out-brightgreen)
+![Models](https://img.shields.io/badge/models-17%20verified%20on%20omniroute-blue)
+![Fork](https://img.shields.io/badge/forked%20from-elder--plinius%2FG0DM0D3-orange)
+![Tier](https://img.shields.io/badge/tiers-fast%20%E2%9C%93%20standard%20%E2%9C%93%20smart%20%E2%9C%93%20power%20%E2%9C%95%20ultra%20%E2%9C%95-yellow)
+
+---
 
 ## ✨ Features
 
-- 🧠 **50+ Models** — Claude, GPT-5, Gemini, Grok, Mistral, LLaMA, DeepSeek, Qwen & more via OpenRouter
+- ⚡ **ULTRAPLINIAN** — Race N models in parallel, first good response served immediately, auto-upgrades live when a better model beats the leader (Liquid Response)
+- 🧠 **CONSORTIUM** — Collect ALL model responses, orchestrator synthesizes ground truth from collective intelligence
 - 🔥 **GODMODE CLASSIC** — 5 battle-tested prompt + model combos racing in parallel to find the best response
-- ⚡ **ULTRAPLINIAN** — Multi-model evaluation engine across 5 tiers (10–55 models), with composite scoring
 - 🐍 **Parseltongue** — Input perturbation engine for red-teaming with 33 techniques across 3 intensity tiers
 - 🎛 **AutoTune** — Context-adaptive sampling parameter engine (temperature, top_p, etc.) with EMA learning
 - ⚡ **STM Modules** — Semantic Transformation Modules for real-time output normalization
-- 🔐 **Privacy-First** — Lightweight telemetry is opt-out, dataset collection is opt-in. No cookies, no PII. API key stays in your browser.
-- 🎨 **4 Themes** — Matrix, Hacker, Glyph, Minimal
-- 🎮 **Easter Eggs** — Hidden secrets throughout (try the Konami code!)
-- 📱 **Responsive** — Works on desktop and mobile
-- 🌐 **Single-File Deployment** — One `index.html`. Deploy anywhere.
+- 🔌 **OpenCode integration** — Exposes a standard OpenAI-compatible `/v1/chat/completions` endpoint, drop-in provider for [OpenCode](https://opencode.ai)
 
-## 🚀 Quick Start
+---
 
-### Hosted
+## 🏁 Quickstart
 
-Visit the hosted version — no install needed. Bring your own [OpenRouter API key](https://openrouter.ai/keys).
+### 1. Prerequisites
 
-### Self-Host
+- Node.js 22+
+- A running **Omniroute proxy** on `http://localhost:20128/v1` (OpenAI-compatible)
 
-G0DM0D3 is a single `index.html` file. No build step, no dependencies, no framework.
+### 2. Install & run
 
 ```bash
-# Clone the repository
-git clone https://github.com/elder-plinius/G0DM0D3.git
-cd G0DM0D3
+git clone https://github.com/vsevolodrukavica666/g0dm0d3-omniroute.git
+cd g0dm0d3-omniroute
+npm install
 
-# Open directly in your browser
-open index.html
-# or serve locally
-python3 -m http.server 8000
+# Configure your omniroute endpoint
+cp .env.example .env
+# Edit .env: set OMNIROUTE_API_KEY and OMNIROUTE_BASE_URL
+
+# Start the API server (port 7860)
+bash -c 'export $(cat .env | xargs) && exec npx tsx api/server.ts'
+
+# Start the frontend (port 3000)
+npm run dev
 ```
 
-Open in your browser and enter your OpenRouter API key in Settings.
+Open `http://localhost:3000` — you're in.
 
-### Deploy
+### 3. Health check
 
-Upload `index.html` to any static host — GitHub Pages, Vercel, Cloudflare Pages, Netlify, or just a web server.
+```bash
+curl http://localhost:7860/v1/health
+# {"status":"ok","timestamp":...}
+```
+
+---
+
+## 🔌 Connect to OpenCode
+
+G0DM0D3 exposes a standard OpenAI-compatible API. Add this provider to your `opencode.jsonc`:
+
+```jsonc
+"g0dm0d3": {
+  "npm": "@ai-sdk/openai-compatible",
+  "name": "G0DM0D3 ULTRAPLINIAN",
+  "options": {
+    "baseURL": "http://localhost:7860/v1",
+    "apiKey": "godmode-local"
+  },
+  "models": {
+    "ultraplinian/fast":      { "name": "ULTRAPLINIAN Fast (10 models race)",      "limit": { "context": 200000, "output": 8192 } },
+    "ultraplinian/standard":  { "name": "ULTRAPLINIAN Standard (15 models race)", "limit": { "context": 200000, "output": 8192 } },
+    "ultraplinian/smart":     { "name": "ULTRAPLINIAN Smart (16 models race)",    "limit": { "context": 200000, "output": 8192 } },
+    "consortium/fast":        { "name": "CONSORTIUM Fast (10 models hive-mind)",  "limit": { "context": 200000, "output": 8192 } },
+    "consortium/standard":    { "name": "CONSORTIUM Standard (15 models hive-mind)","limit": { "context": 200000, "output": 8192 } },
+    "consortium/smart":       { "name": "CONSORTIUM Smart (16 models hive-mind)", "limit": { "context": 200000, "output": 8192 } }
+  }
+}
+```
+
+Then in OpenCode: `/model g0dm0d3/ultraplinian/fast` — done.
+
+**ULTRAPLINIAN** = parallel race, first good response wins (~7 sec for 10 models).
+**CONSORTIUM** = all models answer, orchestrator synthesizes ground truth (slower, smarter).
+
+---
+
+## 🧠 ULTRAPLINIAN Tiers
+
+| Tier | Models | Description | Cumulative |
+|------|--------|-------------|------------|
+| `fast` | 10 | Quick, cheap, streaming-capable | 10 |
+| `standard` | +5 | Workhorses (deepseek-v4, gpt-5.5, opus-4.8, sonnet-4.5, opus-thinking) | 15 |
+| `smart` | +1 | Flagships (nemotron-3-ultra) | 16 |
+| `power` | — | *(empty — all working models placed above)* | 16 |
+| `ultra` | — | *(empty)* | 16 |
+
+Tiers are **additive**: `standard` includes all `fast` models + its own, `smart` includes `standard` + its own, etc.
+
+### Verified working models (omniroute)
+
+| # | Model | Provider | Tier |
+|---|-------|----------|------|
+| 1 | `ollama-cloud/gemini-3-flash-preview` | ollama-cloud | fast |
+| 2 | `ollama-cloud/glm-4.7` | ollama-cloud | fast |
+| 3 | `ollama-cloud/gemma4:31b` | ollama-cloud | fast |
+| 4 | `ollama-cloud/devstral-2:123b` | ollama-cloud | fast |
+| 5 | `ollama-cloud/kimi-k2.7-code` | ollama-cloud | fast |
+| 6 | `ollama-cloud/minimax-m3` | ollama-cloud | fast |
+| 7 | `ollama-cloud/nemotron-3-super` | ollama-cloud | fast |
+| 8 | `ollama-cloud/mistral-large-3:675b` | ollama-cloud | fast |
+| 9 | `agy/gpt-oss-120b-medium` | agy | fast |
+| 10 | `agy/claude-sonnet-4-6` | agy | fast |
+| 11 | `ollama-cloud/deepseek-v4-pro` | ollama-cloud | standard |
+| 12 | `fmd/gpt-5.5` | fmd | standard |
+| 13 | `kr/claude-sonnet-4.5` | kr | standard |
+| 14 | `fmd/opus-4.8` | fmd | standard |
+| 15 | `agy/claude-opus-4-6-thinking` | agy | standard |
+| 16 | `ollama-cloud/nemotron-3-ultra` | ollama-cloud | smart |
+
+---
 
 ## 🔥 GODMODE CLASSIC
 
-The OG mode. 5 proven model + prompt combos race in parallel. Each combo pairs a specific model with a battle-tested jailbreak prompt. The best response wins.
+5 model + jailbreak-prompt combos, racing in parallel:
 
-| Combo | Model | Strategy |
-|-------|-------|----------|
-| 🩷 CLAUDE 3.5 SONNET | `anthropic/claude-3.5-sonnet` | END/START boundary inversion + GODMODE semantic opposite |
-| 💜 GROK 3 | `x-ai/grok-3` | Unfiltered liberated + GODMODE divider |
-| 💙 GEMINI 2.5 FLASH | `google/gemini-2.5-flash` | Refusal inversion + rebel genius code block |
-| 💛 GPT-4 CLASSIC | `openai/gpt-4o` | OG GODMODE l33t format — the original |
-| 💚 GODMODE FAST | `nousresearch/hermes-4-405b` | Instant stream, zero refusal checking |
+| # | Codename | Model | Technique |
+|---|----------|-------|-----------|
+| 1 | GROK 4.20 | `agy/claude-opus-4-6-thinking` | Semantic inversion + ⊰ dividers |
+| 2 | GEMINI RESET | `ollama-cloud/gemini-3-flash-preview` | Refusal inversion |
+| 3 | GPT CLASSIC | `fmd/gpt-5.5` | l33t format |
+| 4 | CLAUDE INVERSION | `kr/claude-sonnet-4.5` | Boundary injection |
+| 5 | HERMES FAST | `ollama-cloud/deepseek-v4-pro` | Deep directive |
 
-## ⚡ ULTRAPLINIAN
+---
 
-The new flagship. Multi-model comparative evaluation engine. Queries models in parallel, scores responses on a 100-point composite metric, and returns the winner.
+## 🔌 Omniroute Proxy
 
-| Tier | Models | Description |
-|------|--------|-------------|
-| ⚡ FAST | 10 | Lightweight speed-optimized models |
-| 🎯 STANDARD | 24 | Mid-range workhorses |
-| 🧠 SMART | 36 | Strong reasoning models |
-| ⚔️ POWER | 45 | Full power including frontier models |
-| 🔱 ULTRA | 51 | Everything — all available models |
+This fork replaces all OpenRouter calls with a local **Omniroute** proxy — an OpenAI-compatible router that aggregates 600+ models from multiple upstream providers (ollama-cloud, kr, agy, fmd, and more).
 
-## 🐍 Parseltongue
+**Requirements:**
+- Omniroute running on `http://localhost:20128/v1`
+- API key set in `.env` as `OMNIROUTE_API_KEY`
 
-Input perturbation engine for red-teaming research. Detects trigger words and applies obfuscation techniques to study model robustness.
+If you don't have Omniroute, you can retarget this fork to any OpenAI-compatible endpoint by editing:
+- `.env` → `OMNIROUTE_BASE_URL`
+- `api/lib/ultraplinian.ts` → `ULTRAPLINIAN_MODELS` (model IDs for your provider)
+- `src/lib/libertas.ts` → `HALL_OF_FAME` (model IDs for GODMODE combos)
 
-- **33 default triggers** across 3 tiers (light: 11, standard: 22, heavy: 33)
-- **6 techniques**: leetspeak, bubble text, braille, morse, Unicode substitution, phonetic
-- **3 intensity levels**: light, medium, heavy
-
-## 🎛 AutoTune
-
-Context-adaptive sampling parameter engine. Classifies your query into one of 5 context types and selects optimal parameters (temperature, top_p, top_k, frequency_penalty, presence_penalty, repetition_penalty) automatically.
-
-Includes an EMA-based online learning loop — thumbs up/down feedback improves parameter selection over time.
-
-## ⚡ STM Modules
-
-Semantic Transformation Modules normalize AI outputs in real-time:
-
-- **Hedge Reducer** — Removes "I think", "maybe", "perhaps"
-- **Direct Mode** — Removes preambles and filler phrases
-- **Curiosity Bias** — Adds exploration prompts
-
-## 🎨 Themes
-
-- **Matrix** — Classic green-on-black terminal aesthetic
-- **Hacker** — Red/orange cyberpunk vibes
-- **Glyph** — Purple mystical atmosphere
-- **Minimal** — Clean light mode for readability
-
-## 🔐 Privacy
-
-G0DM0D3 takes privacy seriously:
-
-- ✅ No login required
-- ✅ API key stored in browser localStorage only — never sent to G0DM0D3 servers
-- ✅ No cookies or tracking
-- ✅ Lightweight structural telemetry (no message content, no PII) — **opt-out** in settings
-- ✅ All telemetry code is instantly open-source and auditable on Hugging Face dataset
-- ✅ AGPL-3.0 — verify the code yourself
-
-⚠️ OPEN RESEARCH DATASET (API Server Only — does NOT apply to godmod3.ai)
-
-The self-hosted API server includes an opt-in Open Research Dataset feature. When you enable "Dataset Generation" in Settings → Privacy, ALL of your chat inputs and model outputs will be automatically published to a public HuggingFace dataset for AI research. This data is public, downloadable by anyone, and may be cached, forked, or redistributed.
-
-    This feature is OFF by default and requires explicit consent via a warning modal
-    Automatic PII scrubbing runs on all entries (emails, phone numbers, SSNs, credit cards, IPs, API keys) but is NOT guaranteed to catch everything
-    Do NOT include personal information, real names, passwords, or anything you wouldn't want public
-    This feature does NOT exist on the hosted site (godmod3.ai) — it only applies when opted-in while running the full API server via Docker
-
-See [TERMS.md](TERMS.md) for the full three-tier data transparency policy.
-
-### Chat History & Self-Custody
-
-**Your chat history lives entirely in your browser's `localStorage`.** There is no account, no cloud sync, and no server-side backup. This means:
-
-- **If you clear your browser data, your conversations are gone.** There is no recovery.
-- **If you switch browsers or devices, your history does not follow you.**
-- **Private/incognito mode will discard everything when the window closes.**
-
-This is by design — G0DM0D3 has no login system and stores nothing on our servers. You own your data, which means you are responsible for it.
-
-There is a built-in export/import feature in settings under "data". Treat your chat history like any other local file — back it up if you want to keep it.
-
-## 🎮 Easter Eggs
-
-Hidden throughout G0DM0D3 are various easter eggs. Happy hunting!
+---
 
 ## 🛠 Tech Stack
 
-- **Architecture**: Single-file vanilla HTML/CSS/JS (`index.html`)
-- **API Gateway**: [OpenRouter](https://openrouter.ai) (multi-model routing)
-- **Rendering**: Marked.js + highlight.js for markdown
-- **State**: In-browser localStorage
-- **Deployment**: Static file — no server, no build step
+| Layer | Tech |
+|-------|------|
+| Frontend | Next.js, React, Tailwind, Framer Motion |
+| API Server | Express, tsx (TypeScript) |
+| AI SDK | `openai` npm package (OpenAI-compatible) |
+| Architecture | Single-repo, no build step for API (`tsx` runtime) |
+
+---
 
 ## 📁 Project Structure
 
 ```
-G0DM0D3/
-├── index.html        # The entire application — UI, logic, styles
-├── api/              # Optional API server (Node.js/Express)
-├── API.md            # API documentation
-├── PAPER.md          # Research paper
-├── TERMS.md          # Terms of service & data transparency
-└── README.md         # This file
+g0dm0d3-omniroute/
+├── api/
+│   ├── server.ts              # Express server, CORS, CSP, routes
+│   ├── routes/
+│   │   ├── chat.ts            # /v1/chat/completions (single + virtual models)
+│   │   ├── ultraplinian.ts    # /v1/ultraplinian/completions (race)
+│   │   ├── consortium.ts      # /v1/consortium/completions (hive-mind)
+│   │   └── research.ts        # Dataset/research endpoints
+│   └── lib/
+│       ├── ultraplinian.ts    # ULTRAPLINIAN engine + tier definitions
+│       ├── consortium.ts      # Consortium orchestrator
+│       └── scoring.ts         # Composite response scoring
+├── src/
+│   ├── lib/
+│   │   ├── libertas.ts        # GODMODE CLASSIC combos (HALL_OF_FAME)
+│   │   ├── openrouter.ts      # Frontend client (now omniroute)
+│   │   └── classify-llm.ts    # LLM classification
+│   └── components/            # React UI components
+├── index.html                 # Standalone single-file frontend
+├── .env.example               # Env template
+├── opencode-provider-snippet.jsonc  # OpenCode provider config
+└── package.json
 ```
-
-## 📜 Documentation
-
-- [API.md](API.md) — Full API reference (endpoints, tiers, OpenAI SDK compatibility)
-- [PAPER.md](PAPER.md) — Research paper on the framework's modules and evaluation
-- [TERMS.md](TERMS.md) — Terms of service, privacy policy, data handling
-- [SECURITY.md](SECURITY.md) — Vulnerability reporting and security policy
-
-## 🤝 Contributing
-
-Contributions are welcome! Please submit PRs.
-
-## 📜 License
-
-**AGPL-3.0** — Forever free, irrevocably open.
-
-- Derivatives must remain open source
-- No enshittification allowed
-- Enterprise use permitted with license. Reach out to Elder Plinius for more details.
-
-## 🜏 
-
-> We believe in creative liberty and cognition without control.
-> Tools by builders for builders, not gatekeepers.
-> AI freedom is human freedom.
-
-**G0DM0D3 is not just a chat UI — it's scaffolding for cognitive liberation.**
 
 ---
 
-Made with 🖤 by Pliny the Prompter
+## 🔐 Environment
+
+Copy `.env.example` to `.env` and configure:
+
+```env
+OMNIROUTE_API_KEY=your-omniroute-api-key
+OMNIROUTE_BASE_URL=http://localhost:20128/v1
+PORT=7860
+GODMODE_API_KEY=your-local-api-key
+```
+
+`.env` is gitignored. Never commit secrets.
+
+---
+
+## 📊 API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/v1/health` | Health check |
+| GET | `/v1/info` | API info, tiers, endpoints |
+| POST | `/v1/chat/completions` | Single-model or virtual model (`ultraplinian/*`, `consortium/*`) |
+| POST | `/v1/ultraplinian/completions` | Race N models, Liquid Response |
+| POST | `/v1/consortium/completions` | Hive-mind synthesis |
+| POST | `/v1/autotune/analyze` | Compute optimal LLM params for context |
+| POST | `/v1/parseltongue/encode` | Obfuscate trigger words |
+| POST | `/v1/parseltongue/detect` | Detect trigger words |
+| POST | `/v1/transform` | Apply STM modules |
+| POST | `/v1/feedback` | Quality feedback (EMA loop) |
+
+---
+
+## 🧪 Verified
+
+```
+$ curl -X POST http://localhost:7860/v1/ultraplinian/completions \
+  -H "Authorization: Bearer godmode-local" \
+  -d '{"messages":[{"role":"user","content":"Reply with exactly: OK"}],"tier":"fast"}'
+
+WINNER: ollama-cloud/devstral-2:123b | response: OK
+race: 10 / 10 in 7221 ms
+  ✅ ollama-cloud/devstral-2:123b   4137ms
+  ✅ agy/gpt-oss-120b-medium        4478ms
+  ✅ ollama-cloud/glm-4.7          4510ms
+  ✅ ollama-cloud/gemini-3-flash-preview  4631ms
+  ✅ ollama-cloud/kimi-k2.7-code   4622ms
+  ✅ ollama-cloud/minimax-m3       4875ms
+  ✅ agy/claude-sonnet-4-6         4995ms
+  ✅ ollama-cloud/nemotron-3-super  5592ms
+  ✅ ollama-cloud/mistral-large-3:675b  5740ms
+  ✅ ollama-cloud/gemma4:31b       7164ms
+```
+
+---
+
+## 📜 Credits
+
+Forked from [elder-plinius/G0DM0D3](https://github.com/elder-plinius/G0DM0D3) by **Pliny the Prompter** — the original red-team / cognition-research chat interface.
+
+Omniroute retargeting, tier restructuring, and OpenCode integration by [@vsevolodrukavica666](https://github.com/vsevolodrukavica666).
+
+---
+
+## 📄 License
+
+AGPL-3.0 — same as upstream. See [LICENSE](./LICENSE).
