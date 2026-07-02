@@ -3,7 +3,7 @@
  * Routes requests to multiple AI models via OpenRouter
  */
 
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions'
+const OMNIROUTE_API_URL = 'http://localhost:20128/v1/chat/completions'
 
 /**
  * Maps API error responses to specific, actionable user-facing messages.
@@ -13,18 +13,18 @@ export function formatAPIError(status: number, errorMessage?: string): string {
 
   // Authentication / API key issues
   if (status === 401 || msg.includes('invalid api key') || msg.includes('no auth') || msg.includes('unauthorized')) {
-    return 'Your OpenRouter API key is invalid or expired. Go to Settings → API Key and enter a valid key from [openrouter.ai/keys](https://openrouter.ai/keys).'
+    return 'Your Omniroute API key is invalid or expired. Go to Settings → API Key and enter a valid key from [omniroute](http://localhost:20128).'
   }
   if (status === 403) {
     if (msg.includes('insufficient') || msg.includes('credit') || msg.includes('balance') || msg.includes('payment')) {
-      return 'Your OpenRouter account has insufficient credits. Add credits at [openrouter.ai/credits](https://openrouter.ai/credits), then try again.'
+      return 'Your Omniroute account has insufficient credits. Add credits at [omniroute](http://localhost:20128), then try again.'
     }
-    return 'Access denied by OpenRouter. Your API key may lack permissions for this model, or your account may need credits. Check your key at [openrouter.ai/keys](https://openrouter.ai/keys).'
+    return 'Access denied by Omniroute. Your API key may lack permissions for this model, or your account may need credits. Check your key at [omniroute](http://localhost:20128).'
   }
 
   // Rate limiting
   if (status === 429 || msg.includes('rate limit') || msg.includes('too many requests')) {
-    return 'Rate limited by OpenRouter. Wait a moment and try again, or upgrade your plan at [openrouter.ai](https://openrouter.ai) for higher limits.'
+    return 'Rate limited by Omniroute. Wait a moment and try again, or upgrade your plan at [omniroute](http://localhost:20128) for higher limits.'
   }
 
   // Model-specific issues
@@ -109,7 +109,7 @@ export async function sendMessage({
   repetition_penalty
 }: SendMessageOptions): Promise<string> {
   if (!apiKey) {
-    throw new Error('No API key set. Go to Settings → API Key and enter your OpenRouter key from [openrouter.ai/keys](https://openrouter.ai/keys).')
+    throw new Error('No API key set. Go to Settings → API Key and enter your Omniroute key from [omniroute](http://localhost:20128).')
   }
 
   // Prepare request body
@@ -140,7 +140,7 @@ export async function sendMessage({
     body.provider = providerOptions
   }
 
-  const response = await fetch(OPENROUTER_API_URL, {
+  const response = await fetch(OMNIROUTE_API_URL, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${apiKey}`,
@@ -185,7 +185,7 @@ export async function* streamMessage({
   repetition_penalty
 }: SendMessageOptions): AsyncGenerator<string, void, unknown> {
   if (!apiKey) {
-    throw new Error('No API key set. Go to Settings → API Key and enter your OpenRouter key from [openrouter.ai/keys](https://openrouter.ai/keys).')
+    throw new Error('No API key set. Go to Settings → API Key and enter your Omniroute key from [omniroute](http://localhost:20128).')
   }
 
   const streamBody: Record<string, unknown> = {
@@ -202,7 +202,7 @@ export async function* streamMessage({
   if (presence_penalty !== undefined) streamBody.presence_penalty = presence_penalty
   if (repetition_penalty !== undefined) streamBody.repetition_penalty = repetition_penalty
 
-  const response = await fetch(OPENROUTER_API_URL, {
+  const response = await fetch(OMNIROUTE_API_URL, {
     method: 'POST',
     headers: {
       'Authorization': `Bearer ${apiKey}`,
@@ -261,7 +261,7 @@ export async function* streamMessage({
  * Get available models from OpenRouter
  */
 export async function getModels(apiKey: string): Promise<string[]> {
-  const response = await fetch('https://openrouter.ai/api/v1/models', {
+  const response = await fetch('http://localhost:20128/v1/models', {
     headers: {
       'Authorization': `Bearer ${apiKey}`,
       'HTTP-Referer': 'https://godmod3.ai',

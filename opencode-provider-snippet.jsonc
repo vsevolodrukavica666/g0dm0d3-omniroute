@@ -1,0 +1,17 @@
+{
+  "g0dm0d3": {
+    "npm": "@ai-sdk/openai-compatible",
+    "name": "G0DM0D3 ULTRAPLINIAN",
+    "options": {
+      "baseURL": "http://localhost:7860/v1",
+      "apiKey": "your-godmode-api-key"
+    },
+    "models": {
+      "ultraplinian/fast": { "name": "ULTRAPLINIAN Fast (11 models)", "limit": { "context": 200000, "output": 8192 } },
+      "ultraplinian/standard": { "name": "ULTRAPLINIAN Standard (16 models)", "limit": { "context": 200000, "output": 8192 } },
+      "ultraplinian/smart": { "name": "ULTRAPLINIAN Smart (17 models)", "limit": { "context": 200000, "output": 8192 } },
+      "consortium/fast": { "name": "CONSORTIUM Fast (11 models)", "limit": { "context": 200000, "output": 8192 } },
+      "consortium/standard": { "name": "CONSORTIUM Standard (16 models)", "limit": { "context": 200000, "output": 8192 } }
+    }
+  }
+}

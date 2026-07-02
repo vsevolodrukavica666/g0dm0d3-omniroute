@@ -233,12 +233,12 @@ function APIKeyTab() {
           Your API key is stored locally and never sent to G0DM0D3 servers.
           Get your key at{' '}
           <a
-            href="https://openrouter.ai/keys"
+            href="http://localhost:20128"
             target="_blank"
             rel="noopener noreferrer"
             className="theme-primary underline"
           >
-            openrouter.ai
+            omniroute
           </a>
         </p>
       </div>

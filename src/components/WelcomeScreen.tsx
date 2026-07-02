@@ -108,12 +108,12 @@ export function WelcomeScreen({ onOpenSettings }: WelcomeScreenProps) {
             <p className="text-sm theme-secondary">
               Get your key at{' '}
               <a
-                href="https://openrouter.ai/keys"
+                href="http://localhost:20128"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="theme-primary underline hover:glow-primary"
               >
-                openrouter.ai
+                omniroute
               </a>
             </p>
           </>

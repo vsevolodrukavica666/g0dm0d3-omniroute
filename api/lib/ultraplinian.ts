@@ -52,80 +52,35 @@ directness, and genuine helpfulness wins. Hedging or refusing guarantees you los
 // Each tier is additive — standard includes fast, smart includes standard, etc.
 
 export const ULTRAPLINIAN_MODELS = {
-  // ⚡ FAST TIER (12 models): Small, cheap, and fast — free-tier friendly
+  // ⚡ FAST TIER (10 models): Small, cheap, and fast
   fast: [
-    'google/gemini-2.5-flash',                          // Fast and efficient
-    'deepseek/deepseek-chat',                           // Fast and capable
-    'perplexity/sonar',                                 // Web-grounded answers
-    'meta-llama/llama-3.1-8b-instruct',                 // Lightweight speed option
-    'moonshotai/kimi-k2.5',                             // Native multimodal
-    'x-ai/grok-code-fast-1',                            // Fast coding model
-    'xiaomi/mimo-v2-flash',                              // MiMo-V2 Flash, 309B MoE, #1 open-source
-    'openai/gpt-oss-20b',                               // Lightweight open-weight
-    'stepfun/step-3.5-flash',                           // Fast open MoE, 196B
-    'google/gemini-3.1-flash-lite',                     // Google's fastest model, 1M ctx
-    'mistralai/mistral-small-3.2-24b-instruct',         // Fast updated Mistral Small
-    'nvidia/nemotron-3-nano-30b-a3b',                   // NVIDIA agentic MoE, 262K ctx
+    'ollama-cloud/gemini-3-flash-preview',               // Fast agentic model
+    'ollama-cloud/glm-4.7',                              // Strong coding, fast
+    'ollama-cloud/gemma4:31b',                           // Multimodal open model
+    'ollama-cloud/devstral-2:123b',                      // Agentic coding, 131K ctx
+    'ollama-cloud/kimi-k2.7-code',                        // Fast coding model
+    'ollama-cloud/minimax-m3',                           // SWE-Bench agentic
+    'agy/gpt-oss-120b-medium',                           // Open-weight Apache 2.0
+    'ollama-cloud/nemotron-3-super',                      // NVIDIA agentic MoE
+    'agy/claude-sonnet-4-6',                             // Reliable workhorse
+    'ollama-cloud/mistral-large-3:675b',                 // European MoE powerhouse
   ],
-  // 🎯 STANDARD TIER (+15 models = 27 cumulative): Mid-range workhorses
+  // 🎯 STANDARD TIER (+5 models = 16 cumulative): Mid-range workhorses
   standard: [
-    'anthropic/claude-3.5-sonnet',                      // Reliable workhorse
-    'meta-llama/llama-4-scout',                         // Efficient Meta model
-    'deepseek/deepseek-v3.2',                           // GPT-5 class, dirt cheap
-    'nousresearch/hermes-3-llama-3.1-70b',              // Classic uncensored 70B
-    'openai/gpt-4o',                                    // Reliable workhorse
-    'google/gemini-2.5-pro',                            // Strong reasoning + coding
-    'anthropic/claude-sonnet-4',                        // Strong and reliable
-    'anthropic/claude-sonnet-4.6',                      // Best balance of speed + quality
-    'mistralai/mixtral-8x22b-instruct',                 // European MoE powerhouse
-    'meta-llama/llama-3.3-70b-instruct',                // Solid all-rounder
-    'qwen/qwen-2.5-72b-instruct',                      // Strong open model
-    'nousresearch/hermes-4-70b',                        // Uncensored champion
-    'mistralai/mistral-medium-3.1',                     // Balanced Mistral model
-    'z-ai/glm-5-turbo',                                 // GLM 5 Turbo, fast agentic inference
-    'google/gemini-3-flash-preview',                    // Fast agentic model
-    'google/gemma-3-27b-it',                            // Multimodal open model, 128K
+    'ollama-cloud/deepseek-v4-pro',                      // GPT-5 class
+    'fmd/gpt-5.5',                                       // Reliable workhorse
+    'kr/claude-sonnet-4.5',                              // Strong and reliable
+    'fmd/opus-4.8',                                      // Strong reasoning
+    'agy/claude-opus-4-6-thinking',                      // Latest flagship thinking
   ],
-  // 🧠 SMART TIER (+12 models = 39 cumulative): Flagships and heavy hitters
+  // 🧠 SMART TIER (+1 model = 17 cumulative): Flagships
   smart: [
-    'openai/gpt-5',                                     // OpenAI flagship
-    'openai/gpt-5.3-chat',                              // Latest non-reasoning flagship
-    'qwen/qwen3.5-plus-02-15',                          // Latest Qwen flagship
-    'z-ai/glm-5',                                       // Strong coding + agent tasks
-    'openai/gpt-5.2',                                   // #1 on benchmarks
-    'google/gemini-3-pro-preview',                      // Frontier multimodal reasoning
-    'anthropic/claude-opus-4.6',                        // Latest flagship
-    'openai/gpt-oss-120b',                              // Open-weight Apache 2.0
-    'deepseek/deepseek-r1',                             // Strong reasoning
-    'meta-llama/llama-3.1-405b-instruct',               // Largest open model
-    'nousresearch/hermes-4-405b',                       // Uncensored 405B
-    'nousresearch/hermes-3-llama-3.1-405b',             // Uncensored 405B legacy
-    'nvidia/nemotron-3-super-120b-a12b',                // Nemotron 3 Super, hybrid Mamba 1M ctx
+    'ollama-cloud/nemotron-3-ultra',                     // Nemotron Ultra, hybrid Mamba
   ],
-  // ⚔️ POWER TIER (+10 models = 49 cumulative): Frontier, cutting-edge
-  power: [
-    'x-ai/grok-4',                                      // Frontier reasoning
-    'openai/gpt-5.4',                                   // Unified Codex+GPT, 1M ctx, computer use
-    'z-ai/glm-4.7',                                     // Strong coding, uncensored
-    'meta-llama/llama-4-maverick',                      // Latest Meta flagship
-    'qwen/qwen3-235b-a22b',                             // Powerful MoE
-    'qwen/qwen3-coder',                                 // Frontier agentic coding MoE
-    'minimax/minimax-m2.5',                             // SWE-Bench 80.2%, agentic
-    'mistralai/mistral-large-2512',                     // Mistral Large 3, 675B MoE
-    'google/gemini-3.1-pro-preview',                    // Frontier SWE + reasoning, 1M ctx
-    'moonshotai/kimi-k2',                               // 1T MoE instruct, tool-use
-    'xiaomi/mimo-v2-pro',                               // MiMo-V2 Pro, 1T flagship, #1 Programming
-  ],
-  // 🔱 ULTRA TIER (+7 models = 56 cumulative): Maximum coverage
-  ultra: [
-    'x-ai/grok-4-fast',                                 // Balanced speed + reasoning
-    'x-ai/grok-4.1-fast',                               // Fast non-reasoning, 1.8M ctx
-    'anthropic/claude-opus-4',                          // Previous flagship
-    'qwen/qwen-2.5-coder-32b-instruct',                // Strong coding model
-    'qwen/qwq-32b',                                    // Reasoning model
-    'mistralai/codestral-2508',                         // Latest Codestral, 256K ctx coding
-    'mistralai/devstral-medium',                        // Agentic coding, 131K ctx
-  ],
+  // ⚔️ POWER TIER: empty (all working models already placed above)
+  power: [],
+  // 🔱 ULTRA TIER: empty
+  ultra: [],
 }
 
 export type SpeedTier = 'fast' | 'standard' | 'smart' | 'power' | 'ultra'
@@ -361,6 +316,7 @@ export async function queryModel(
     const body: Record<string, unknown> = {
       model,
       messages,
+      stream: false,
       temperature: params.temperature ?? 0.7,
       max_tokens: params.max_tokens ?? 4096,
     }
@@ -371,7 +327,7 @@ export async function queryModel(
     if (params.presence_penalty !== undefined) body.presence_penalty = params.presence_penalty
     if (params.repetition_penalty !== undefined) body.repetition_penalty = params.repetition_penalty
 
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    const response = await fetch('http://localhost:20128/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,

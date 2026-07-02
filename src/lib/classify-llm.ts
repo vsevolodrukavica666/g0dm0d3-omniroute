@@ -19,7 +19,7 @@ import { classifyPrompt as classifyRegex } from './classify'
 
 // ── Config ──────────────────────────────────────────────────────────
 
-const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions'
+const OMNIROUTE_API_URL = 'http://localhost:20128/v1/chat/completions'
 
 // Cheap, fast models ideal for classification. Tried in order of preference.
 // These are very cheap on OpenRouter (<$0.10/M tokens).
@@ -150,7 +150,7 @@ export async function classifyWithLLM(
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), CLASSIFY_TIMEOUT_MS)
 
-    const response = await fetch(OPENROUTER_API_URL, {
+    const response = await fetch(OMNIROUTE_API_URL, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${apiKey}`,
